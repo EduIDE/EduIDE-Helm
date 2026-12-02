@@ -157,7 +157,7 @@ Sessions use the feature only when the IDE image ships `eduide-session` 0.2.0 or
 | issuer.create | bool | `false` |  |
 | issuer.name | string | `"acme"` |  |
 | oidcBridge.enabled | bool | `false` |  |
-| oidcBridge.image | string | `"nginxinc/nginx-unprivileged:1.29-alpine"` |  |
+| oidcBridge.image | string | `"nginxinc/nginx-unprivileged:1.31-alpine"` |  |
 | oidcBridge.replicas | int | `2` |  |
 | templateDefaults.env[0].name | string | `"THEIA"` |  |
 | templateDefaults.env[0].value | string | `"1"` |  |
