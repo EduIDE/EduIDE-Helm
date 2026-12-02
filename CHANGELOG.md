@@ -8,7 +8,7 @@
 - [eduide] `templateDefaults.imagePullPolicy` (also per template): the pull policy of the IDE image. Not set by default. Set `Always` when an image tag is reused for new builds, for example a preview tag `pr-<N>`
 - Docs: align terminology with the EduIDE glossary (installation, start), fix the README example path and image list, add a Terminology section to AGENTS.md
 - [eduide] Control plane and landing page 0.2.5 -> 3.1.0 (the control plane now carries the EduIDE version), IDE images 3.1.0 with `eduide-session` 0.3.0 and Scorpio 3.5.0 ([#109](https://github.com/EduIDE/EduIDE-Helm/pull/109))
-- [eduide-cluster] CRD chart 0.2.5 -> 3.1.0, additive CRD changes only ([#109](https://github.com/EduIDE/EduIDE-Helm/pull/109))
+- [eduide-cluster] CRD chart 0.2.5 -> 3.1.0, no CRD change ([#109](https://github.com/EduIDE/EduIDE-Helm/pull/109))
 
 Upgrade notes:
 
