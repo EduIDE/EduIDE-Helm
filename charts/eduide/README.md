@@ -37,7 +37,7 @@ eduide-control-plane:
       providers:
       - {name: github, type: github, host: github.com, displayName: GitHub, clientID: <client id>, clientSecretRef: {name: git-oauth, key: github}}
       - {name: gitlab-example, type: gitlab, host: gitlab.example.org, displayName: GitLab Example, clientID: <client id>, clientSecretRef: {name: git-oauth, key: gitlab}}
-  # GitOps renderers (Argo CD, Flux) must name an own key Secret, see the control plane README:
+  # GitOps renderers (Argo CD, Flux) must name own Secrets, see the control plane README:
   # gitAccounts: {encryptionKey: {secretName: git-accounts-key}, proxyToken: {secretName: git-proxy-token}}
 ```
 
