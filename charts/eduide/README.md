@@ -1,6 +1,6 @@
 # eduide
 
-![Version: 3.0.3](https://img.shields.io/badge/Version-3.0.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.0.1](https://img.shields.io/badge/AppVersion-3.0.1-informational?style=flat-square)
+![Version: 3.0.3](https://img.shields.io/badge/Version-3.0.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.1.0-rc.1](https://img.shields.io/badge/AppVersion-3.1.0--rc.1-informational?style=flat-square)
 
 EduIDE on the Go control plane for one deployment: control plane, landing page, Gateway,
 optional ACME Issuer and the IDETemplates and IDEPools. The CRDs are a per-cluster install
@@ -52,8 +52,8 @@ Sessions use the feature only when the IDE image ships `eduide-session` 0.2.0 or
 
 | Repository | Name | Version |
 |------------|------|---------|
-| oci://ghcr.io/eduide/eduide-control-plane/charts | eduide-control-plane | 0.0.0-pr.33.435fdb6 |
-| oci://ghcr.io/eduide/eduide-control-plane/charts | eduide-landing-page | 0.0.0-pr.33.435fdb6 |
+| oci://ghcr.io/eduide/eduide-control-plane/charts | eduide-control-plane | 3.1.0-rc.1 |
+| oci://ghcr.io/eduide/eduide-control-plane/charts | eduide-landing-page | 3.1.0-rc.1 |
 
 ## Values
 

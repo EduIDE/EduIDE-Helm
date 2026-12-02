@@ -1,6 +1,6 @@
 # eduide-cluster
 
-![Version: 3.0.3](https://img.shields.io/badge/Version-3.0.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.0.1](https://img.shields.io/badge/AppVersion-3.0.1-informational?style=flat-square)
+![Version: 3.0.3](https://img.shields.io/badge/Version-3.0.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.1.0-rc.1](https://img.shields.io/badge/AppVersion-3.1.0--rc.1-informational?style=flat-square)
 
 Cluster-scoped half of EduIDE 3.0: the control plane CRDs, the cluster identity marker and,
 optionally, the Envoy Gateway GatewayClass and EnvoyProxy and cluster alerting.
@@ -32,7 +32,7 @@ To run 3.x next to 2.x, use a separate cluster, or install `eduide-control-plane
 
 | Repository | Name | Version |
 |------------|------|---------|
-| oci://ghcr.io/eduide/eduide-control-plane/charts | eduide-control-plane-crds | 0.2.5 |
+| oci://ghcr.io/eduide/eduide-control-plane/charts | eduide-control-plane-crds | 3.1.0-rc.1 |
 
 ## Values
 
