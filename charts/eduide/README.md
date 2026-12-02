@@ -1,6 +1,6 @@
 # eduide
 
-![Version: 3.0.3](https://img.shields.io/badge/Version-3.0.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.0.1](https://img.shields.io/badge/AppVersion-3.0.1-informational?style=flat-square)
+![Version: 3.1.0](https://img.shields.io/badge/Version-3.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.1.0](https://img.shields.io/badge/AppVersion-3.1.0-informational?style=flat-square)
 
 EduIDE on the Go control plane for one deployment: control plane, landing page, Gateway,
 optional ACME Issuer and the IDETemplates and IDEPools. The CRDs are a per-cluster install
@@ -12,11 +12,38 @@ Install the CRDs first (chart `eduide-cluster`, or `eduide-control-plane-crds` a
 
 ```sh
 helm install my-deployment oci://ghcr.io/eduide/charts/eduide \
-  --version 3.0.3 -n my-deployment --create-namespace -f values.yaml
+  --version 3.1.0 -n my-deployment --create-namespace -f values.yaml
 ```
 
 The IDE images default to the chart appVersion, so a chart release pins the IDE images it was tested with.
 `deployments/test3/` in the repository is a worked example.
+
+## Git accounts
+
+Students connect GitHub or GitLab once; a `git-proxy` adds their credential to Git requests of their sessions ([ADR 0023](https://github.com/EduIDE/EduIDE-control-plane/blob/main/docs/adr/0023-git-accounts-and-git-proxy.md)).
+The feature is off, and nothing extra renders, until `eduide-control-plane.config.gitAccounts.providers` lists a provider.
+The umbrella needs no further values: the Gateway routes nothing to the `git-proxy`, and `eduide-control-plane.image.tag` also sets the `git-proxy` image.
+
+Register an OAuth application per provider with the redirect URI `https://<service host>/git/callback`, create the client secrets in the release namespace, then set:
+
+```sh
+kubectl create secret generic git-oauth -n my-deployment --from-literal=github=<client secret> --from-literal=gitlab=<client secret>
+```
+
+```yaml
+eduide-control-plane:
+  config:
+    gitAccounts:
+      providers:
+      - {name: github, type: github, host: github.com, displayName: GitHub, clientID: <client id>, clientSecretRef: {name: git-oauth, key: github}}
+      - {name: gitlab-example, type: gitlab, host: gitlab.example.org, displayName: GitLab Example, clientID: <client id>, clientSecretRef: {name: git-oauth, key: gitlab}}
+  # GitOps renderers (Argo CD, Flux) must name own Secrets, see the control plane README:
+  # gitAccounts: {encryptionKey: {secretName: git-accounts-key}, proxyToken: {secretName: git-proxy-token}}
+```
+
+Git accounts need `networkPolicy.enabled` (default), or the render fails.
+All other keys (`gitAccounts`, `gitProxy`, `networkPolicy.gitProxyEgressExtra`, `config.gitAccounts.approval`, a private CA) are documented in the [control plane chart](https://github.com/EduIDE/EduIDE-control-plane/blob/main/charts/eduide-control-plane/README.md).
+Sessions use the feature only when the IDE image ships `eduide-session` 0.2.0 or newer.
 
 *This chart was tested with Helm version v3.17.0.*
 *Other versions may work as well, but if you encounter any issues, we recommend trying with the tested version to rule out version-specific problems.*
@@ -25,8 +52,8 @@ The IDE images default to the chart appVersion, so a chart release pins the IDE 
 
 | Repository | Name | Version |
 |------------|------|---------|
-| oci://ghcr.io/eduide/eduide-control-plane/charts | eduide-control-plane | 0.2.5 |
-| oci://ghcr.io/eduide/eduide-control-plane/charts | eduide-landing-page | 0.2.5 |
+| oci://ghcr.io/eduide/eduide-control-plane/charts | eduide-control-plane | 3.1.0 |
+| oci://ghcr.io/eduide/eduide-control-plane/charts | eduide-landing-page | 3.1.0 |
 
 ## Values
 
