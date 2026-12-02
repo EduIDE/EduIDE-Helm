@@ -4,17 +4,46 @@
 
 ## [eduide 3.1.0] - 2026-12-02
 
-- [eduide] Git accounts: control plane and landing page with the feature of [EduIDE-control-plane#33](https://github.com/EduIDE/EduIDE-control-plane/pull/33). With `eduide-control-plane.config.gitAccounts.providers` a user connects GitHub or GitLab once and the new `git-proxy` (Deployment, Service, PodDisruptionBudget and three NetworkPolicies) adds the credential to the Git requests of their sessions. Off by default, and an installation without providers renders as before. The umbrella templates need no change: nothing is routed to the `git-proxy`, and `eduide-control-plane.image.tag` also sets its image. The README shows the values. The dependencies point to a preview of that pull request until the control plane release exists
-- [eduide] `templateDefaults.imagePullPolicy` (also per template): the pull policy of the IDE image. Not set by default. Set `Always` when an image tag is reused for new builds, for example a preview tag `pr-<N>`
-- Docs: align terminology with the EduIDE glossary (installation, start), fix the README example path and image list, add a Terminology section to AGENTS.md
-- [eduide] Control plane and landing page 0.2.5 -> 3.1.0 (the control plane now carries the EduIDE version), IDE images 3.1.0 with `eduide-session` 0.3.0 and Scorpio 3.5.0 ([#109](https://github.com/EduIDE/EduIDE-Helm/pull/109))
-- [eduide-cluster] CRD chart 0.2.5 -> 3.1.0, no CRD change ([#109](https://github.com/EduIDE/EduIDE-Helm/pull/109))
+EduIDE 3.1.0 brings **Git accounts**: users connect their GitHub or GitLab account once and start sessions from their own private repositories, without typing a token in the IDE. The feature is experimental and off until you configure a Git provider.
+
+### For users
+
+#### Students
+
+- Connect GitHub or GitLab in the profile menu of the landing page, pick one of your repositories there and start a session with it. `git clone`, `git pull` and `git push` then work without a token. Guide: [Connect a Git account](https://eduide.github.io/Docs/student/learning/connect-git-account)
+
+#### Instructors
+
+- A start link with a private repository (`?gitUri=...`) works for students who connected their account; the landing page tells them what to do if not
+
+#### Administrators
+
+- [eduide] Git accounts: set `eduide-control-plane.config.gitAccounts.providers` to switch the feature on. The chart then also deploys the new `git-proxy` (Deployment, Service, PodDisruptionBudget, three NetworkPolicies). Guide: [Git accounts for administrators](https://eduide.github.io/Docs/admins/platform/git-accounts) ([#109](https://github.com/EduIDE/EduIDE-Helm/pull/109))
+- [eduide] `templateDefaults.imagePullPolicy` (also per template): the pull policy of the IDE image. Not set by default. Set `Always` when an image tag is reused for new builds ([#109](https://github.com/EduIDE/EduIDE-Helm/pull/109))
 
 Upgrade notes:
 
-- Nothing changes for an installation that sets no provider
-- With providers, register the OAuth application with the redirect URI `https://<service host>/git/callback`, create the Secret with the client secrets first, and set `eduide-control-plane.gitAccounts.encryptionKey.secretName` when the chart is only rendered (Argo CD, Flux): a generated key is drawn anew on every render
-- Idle pooled sessions keep their old agent settings until the pool replaces them
+- Nothing changes for an installation that sets no provider: it renders as before, and no idle instance is replaced
+- With providers, register the OAuth application with the redirect URI `https://<service host>/git/callback` and create the Secret with the client secret before the upgrade
+- When the chart is only rendered (Argo CD, Flux), set `eduide-control-plane.gitAccounts.encryptionKey.secretName`: a generated key is drawn anew on every render
+- After the Git accounts settings change, the pool replaces idle instances; running sessions keep their settings
+- The CRDs did not change; the cluster chart only carries the new version
+
+### Security
+
+- The access token of a user stays in the control plane, encrypted. It never reaches a session
+- The chart refuses to render a provider with NetworkPolicies switched off, unless `eduide-control-plane.networkPolicy.allowDisabledWithGit` is set on purpose
+- IDE images 3.1.0 include the security updates of tar, cross-spawn and js-yaml
+
+### Dependencies
+
+- [eduide] Control plane and landing page 0.2.5 -> 3.1.0 (the control plane now carries the EduIDE version) ([#109](https://github.com/EduIDE/EduIDE-Helm/pull/109))
+- [eduide] IDE images 3.0.1 -> 3.1.0, with `eduide-session` 0.3.0 and Scorpio 3.5.0 ([#109](https://github.com/EduIDE/EduIDE-Helm/pull/109))
+- [eduide-cluster] CRD chart 0.2.5 -> 3.1.0 ([#109](https://github.com/EduIDE/EduIDE-Helm/pull/109))
+
+### Other
+
+- Docs follow the EduIDE glossary (installation, start); the README example path and image list are corrected ([#111](https://github.com/EduIDE/EduIDE-Helm/pull/111))
 
 ## [eduide 3.0.3] - 2026-11-25
 
