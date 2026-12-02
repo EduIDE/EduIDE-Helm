@@ -138,28 +138,70 @@ not for the people who wrote the code:
 
 ## [eduide X.Y.Z] - YYYY-MM-DD
 
-- [eduide] What changed for an operator, in one or two sentences, with the option name and its default ([#123](https://github.com/EduIDE/EduIDE-Helm/pull/123))
-- [eduide-cluster] Version bump only, to keep both charts on the same version
+One or two sentences: what this release is about, in words a lecturer understands.
+
+### For users
+
+#### Students
+
+- What a student can do now, without option names
+
+#### Instructors
+
+- What changes for course setup, start links or exercises
+
+#### Administrators
+
+- [eduide] What changed for the person who installs the chart, with the option name and its default ([#123](https://github.com/EduIDE/EduIDE-Helm/pull/123))
 
 Upgrade notes:
 
-- What an operator has to do beyond installing the new version
+- What an administrator has to do beyond installing the new version
+
+### Security
+
+- Fixed vulnerabilities and changes that protect users or data, in plain words
+
+### Dependencies
+
+- [eduide] Control plane 1.2.3 -> 1.3.0, IDE images 1.2.3 -> 1.3.0
+- [eduide-cluster] Version bump only, to keep both charts on the same version
+
+### Development
+
+- What only matters to people who work on the charts: CI, tests, tooling
+
+### Other
+
+- Everything else, for example docs
 ```
 
-The heading is `## [eduide X.Y.Z]` and entries carry the `[eduide]` or
+The heading is `## [eduide X.Y.Z]` and chart entries carry the `[eduide]` or
 `[eduide-cluster]` prefix; release.yml looks for exactly that heading. The
 release also gets a table of what the version pins, added by release.yml.
+
+The groups and their order are the same in every EduIDE repository
+(EduIDE, EduIDE-Helm, EduIDE-control-plane, scorpio), so a reader finds
+their part in the same place in every release.
 
 Rules:
 
 - Every entry links its pull request. Find it with `gh pr list --search <sha>`
   when the Unreleased entry has none.
+- Sort every entry by who reads it, not by the kind of change: a fix that a
+  student notices goes under Students, a new chart option under
+  Administrators. An entry appears once.
+- Write the user groups in plain words: what someone can do now, or what is
+  different. Option names, object kinds and code belong under
+  Administrators and Development only.
 - Leave out empty groups. Merge entries that describe one change. Leave out
   pure CI, test and refactoring changes unless a user can notice them.
-- Dependency bumps (appVersion, chart dependencies) are a
-  `[eduide]` entry naming old and new version.
-- Add `### Upgrade notes` when an operator has to do something beyond
-  installing the new version.
+- Security lists fixed vulnerabilities (name the package) and changes that
+  protect users or data. A dependency bump that only fixes a vulnerability
+  goes there, every other bump (appVersion, chart dependencies) under
+  Dependencies, naming old and new version.
+- Add "Upgrade notes:" under Administrators when an administrator has to do
+  something beyond installing the new version.
 - If an earlier `-rc.N` of this version got a section of its own, copy its
   entries into the stable section: the stable notes cover everything since the
   last stable release.
