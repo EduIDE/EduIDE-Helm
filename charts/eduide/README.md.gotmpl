@@ -37,9 +37,10 @@ eduide-control-plane:
       - {name: github, type: github, host: github.com, displayName: GitHub, clientID: <client id>, clientSecretRef: {name: git-oauth, key: github}}
       - {name: gitlab-example, type: gitlab, host: gitlab.example.org, displayName: GitLab Example, clientID: <client id>, clientSecretRef: {name: git-oauth, key: gitlab}}
   # GitOps renderers (Argo CD, Flux) must name an own key Secret, see the control plane README:
-  # gitAccounts: {encryptionKey: {secretName: git-accounts-key}}
+  # gitAccounts: {encryptionKey: {secretName: git-accounts-key}, proxyToken: {secretName: git-proxy-token}}
 ```
 
+Git accounts need `networkPolicy.enabled` (default), or the render fails.
 All other keys (`gitAccounts`, `gitProxy`, `networkPolicy.gitProxyEgressExtra`, `config.gitAccounts.approval`, a private CA) are documented in the [control plane chart](https://github.com/EduIDE/EduIDE-control-plane/blob/main/charts/eduide-control-plane/README.md).
 Sessions use the feature only when the IDE image ships `eduide-session` 0.2.0 or newer.
 
