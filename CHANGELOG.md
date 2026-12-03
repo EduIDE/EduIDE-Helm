@@ -2,6 +2,25 @@
 
 ## [Unreleased]
 
+## [eduide 3.1.1] - 2026-12-03
+
+EduIDE 3.1.1 fixes Git accounts for GitHub: a connected account no longer stops working eight hours after it was connected.
+
+### For users
+
+#### Students
+
+- Your GitHub account stays connected. With some GitHub setups the repository list showed "The repositories could not be loaded" and Git commands were refused eight hours after connecting, until you disconnected and connected again
+
+#### Administrators
+
+- [eduide] Control plane and landing page 3.1.0 -> 3.1.1: the service refreshes GitHub access tokens that expire. Affected are installations with a GitHub provider whose OAuth app issues expiring access tokens (eight hours, with a refresh token). Accounts connected before the upgrade work again without a reconnect. IDE images stay at 3.1.0 ([EduIDE-control-plane 3.1.1](https://github.com/EduIDE/EduIDE-control-plane/releases/tag/v3.1.1))
+
+Upgrade notes:
+
+- Nothing to do besides the upgrade. Installations without a Git provider render as before
+- The CRDs did not change; the cluster chart only carries the new version
+
 ## [eduide 3.1.0] - 2026-12-02
 
 EduIDE 3.1.0 brings **Git accounts**: users connect their GitHub or GitLab account once and start sessions from their own private repositories, without typing a token in the IDE. The feature is experimental and off until you configure a Git provider.
