@@ -9,8 +9,8 @@ version: 3.2.0
 appVersion: "3.2.0"
 dependencies:
   - name: eduide-control-plane
-    version: "3.2.0"
+    version: "0.0.0-pr.57.63f149c"
     repository: "oci://ghcr.io/eduide/eduide-control-plane/charts"
   - name: eduide-landing-page
-    version: "3.2.0"
+    version: "0.0.0-pr.57.63f149c"
     repository: "oci://ghcr.io/eduide/eduide-control-plane/charts"
