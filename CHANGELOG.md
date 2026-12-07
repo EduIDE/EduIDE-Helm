@@ -2,6 +2,34 @@
 
 ## [Unreleased]
 
+## [eduide 3.2.0] - 2026-12-07
+
+EduIDE 3.2.0 makes the landing page installable as an app, shows the version in its footer, asks before the IDE tab closes, and fixes switching accounts.
+
+### For users
+
+#### Students
+
+- Install EduIDE as an app from the landing page. In the app window and in the new full screen with all shortcuts, Ctrl/Cmd+W, +N and +Shift+T close a file, create a file and reopen a closed file in the IDE
+- The browser asks before it closes the IDE tab, so Cmd+W / Ctrl+W no longer loses the session by accident. In a browser tab, Alt+W closes the current file
+- Switching accounts on the landing page no longer locks the new account out of its sessions with `403 Access denied`
+- The footer of the landing page shows the version, for example "EduIDE 3.2.0"
+
+#### Instructors
+
+- The question "Leave site?" when closing the IDE tab is new and intended. Tell your students about it
+
+#### Administrators
+
+- [eduide] Control plane and landing page 3.1.1 -> 3.2.0: installable landing page, version in the footer, re-login after an account switch, optional sign-out of the instance host with `eduide-landing-page.config.instanceHost` ([EduIDE-control-plane 3.2.0](https://github.com/EduIDE/EduIDE-control-plane/releases/tag/v3.2.0))
+- [eduide] IDE images 3.1.0 -> 3.2.0 (`appVersion`): question before closing the tab (`application.confirmExit`), shortcuts in the app and in full screen, security updates ([EduIDE 3.2.0](https://github.com/EduIDE/EduIDE/releases/tag/v3.2.0))
+- [eduide-cluster] CRD chart 3.1.1 -> 3.2.0, version bump only
+
+Upgrade notes:
+
+- The CRDs did not change; the cluster chart only carries the new version
+- The footer version comes from the landing page image tag. A value in `eduide-landing-page.config.footerLinks.attribution.version` overrides it, an empty value hides it
+
 ## [eduide 3.1.1] - 2026-12-03
 
 EduIDE 3.1.1 fixes Git accounts for GitHub: a connected account no longer stops working eight hours after it was connected.
