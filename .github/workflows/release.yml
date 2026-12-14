@@ -43,7 +43,7 @@ jobs:
       - name: Setup Helm
         uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
         with:
-          version: v3.22.1
+          version: v3.22.2
 
       - name: Login to GHCR
         env:
@@ -184,7 +184,7 @@ jobs:
       - name: Setup Helm
         uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
         with:
-          version: v3.22.1
+          version: v3.22.2
 
       - name: Login to GHCR
         run: |
@@ -257,7 +257,7 @@ jobs:
       - name: Setup Helm
         uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
         with:
-          version: v3.22.1
+          version: v3.22.2
 
       - name: Login to GHCR
         run: |
